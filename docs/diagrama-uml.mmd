@@ -1,0 +1,111 @@
+classDiagram
+    direction TB
+
+    %% ================= ABSTRACT FACTORY =================
+    class FabricaComponentes {
+        <<interface · Abstract Factory>>
+        +getCategoria() String
+        +criarProcessador() Processador
+        +criarMemoria() Memoria
+        +criarArmazenamento() Armazenamento
+        +criarArmazenamentoSecundario() Armazenamento
+        +criarPlacaDeVideo() PlacaDeVideo
+        +criarSistemaOperacional() SistemaOperacional
+    }
+    class FabricaGamer { <<Concrete Factory>> }
+    class FabricaEscritorio { <<Concrete Factory>> }
+    class FabricaServidor { <<Concrete Factory>> }
+    class FabricaWorkstation { <<Concrete Factory · NOVA>> }
+    FabricaComponentes <|.. FabricaGamer
+    FabricaComponentes <|.. FabricaEscritorio
+    FabricaComponentes <|.. FabricaServidor
+    FabricaComponentes <|.. FabricaWorkstation
+
+    %% ================= FLYWEIGHT =================
+    class ComponenteFlyweightFactory {
+        <<Flyweight Factory>>
+        -cache Map~String, Componente~
+        +processador(...) Processador
+        +memoria(...) Memoria
+        +armazenamento(...) Armazenamento
+        +placaDeVideo(...) PlacaDeVideo
+        +sistemaOperacional(...) SistemaOperacional
+        +getRelatorio() String
+    }
+    class Componente {
+        <<abstract · Flyweight>>
+        -fabricante String
+        -modelo String
+        -preco BigDecimal
+        +getTipo() TipoComponente
+        +getDescricao() String
+    }
+    class ComponenteInstalado {
+        <<estado extrínseco>>
+        -slot String
+    }
+    Componente <|-- Processador
+    Componente <|-- Memoria
+    Componente <|-- Armazenamento
+    Componente <|-- PlacaDeVideo
+    Componente <|-- SistemaOperacional
+    ComponenteFlyweightFactory o-- Componente : compartilha
+    ComponenteInstalado --> Componente : intrínseco
+    FabricaGamer ..> ComponenteFlyweightFactory : usa
+
+    %% ================= BUILDER =================
+    class ComputadorBuilder {
+        <<Builder>>
+        +nome(String) ComputadorBuilder
+        +processador(Processador) ComputadorBuilder
+        +memoria(Memoria, int) ComputadorBuilder
+        +armazenamento(Armazenamento) ComputadorBuilder
+        +placaDeVideo(PlacaDeVideo) ComputadorBuilder
+        +sistemaOperacional(SistemaOperacional) ComputadorBuilder
+        +construir() Computador
+    }
+    class MontadorComputador {
+        <<Director>>
+        +montarPadrao(String) Computador
+        +montarAvancado(String) Computador
+    }
+    MontadorComputador --> FabricaComponentes : peças
+    MontadorComputador ..> ComputadorBuilder : passos
+    ComputadorBuilder ..> Computador : cria
+
+    %% ================= PROTOTYPE =================
+    class ConfiguracaoPrototype {
+        <<interface · Prototype>>
+        +clonar() ConfiguracaoPrototype
+    }
+    class CatalogoDeConfiguracoes {
+        <<Prototype Registry>>
+        +registrar(String, Computador)
+        +obterCopia(String) Computador
+    }
+    class Computador {
+        <<Product · Concrete Prototype · Aggregate>>
+        -componentes EnumMap~Tipo, List~
+        +clonar() Computador
+        +substituirComponente(Componente) Computador
+        +criarIterator() ComponenteIterator
+        +criarIterator(TipoComponente) ComponenteIterator
+        +calcularCustoTotal() BigDecimal
+        +getFichaTecnica() String
+    }
+    ConfiguracaoPrototype <|.. Computador
+    CatalogoDeConfiguracoes o-- Computador
+    Computador *-- ComponenteInstalado
+
+    %% ================= ITERATOR =================
+    class ComponenteIterator {
+        <<interface · Iterator>>
+        +temProximo() boolean
+        +proximo() ComponenteInstalado
+    }
+    class IteradorSequencial { <<Concrete Iterator>> }
+    class IteradorPorTipo { <<Concrete Iterator>> }
+    ComponenteIterator <|.. IteradorSequencial
+    ComponenteIterator <|.. IteradorPorTipo
+    IteradorPorTipo --> ComponenteIterator : filtra
+    Computador ..> ComponenteIterator : cria
