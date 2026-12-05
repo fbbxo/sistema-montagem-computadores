@@ -3,9 +3,11 @@ package br.edu.ifto.montagem.builder;
 import br.edu.ifto.montagem.modelo.Armazenamento;
 import br.edu.ifto.montagem.modelo.ComponenteInstalado;
 import br.edu.ifto.montagem.modelo.Computador;
+import br.edu.ifto.montagem.modelo.ConfiguracaoInvalidaException;
 import br.edu.ifto.montagem.modelo.Memoria;
 import br.edu.ifto.montagem.modelo.PlacaDeVideo;
 import br.edu.ifto.montagem.modelo.Processador;
+import br.edu.ifto.montagem.modelo.RegrasDeCompatibilidade;
 import br.edu.ifto.montagem.modelo.SistemaOperacional;
 
 import java.util.ArrayList;
@@ -113,12 +115,7 @@ public class ComputadorBuilder {
         }
 
         for (Memoria pente : memorias) {
-            if (pente.getTipoMemoria() != processador.getMemoriaSuportada()) {
-                throw new ConfiguracaoInvalidaException(String.format(
-                        "Incompatível: o processador %s suporta %s, mas o pente %s é %s",
-                        processador.getModelo(), processador.getMemoriaSuportada().getDescricao(),
-                        pente.getModelo(), pente.getTipoMemoria().getDescricao()));
-            }
+            RegrasDeCompatibilidade.verificarMemoria(processador, pente);
         }
     }
 }
