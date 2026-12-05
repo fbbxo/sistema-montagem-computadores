@@ -65,7 +65,7 @@ public class Computador implements Iterable<ComponenteInstalado>, ConfiguracaoPr
         for (ComponenteInstalado item : this) {
             copia.add(item);
         }
-        return new Computador(nome + " (cópia)", categoria, copia);
+        return new Computador(nome, categoria, copia);
     }
 
     /** Muda o nome (útil depois de clonar). */
