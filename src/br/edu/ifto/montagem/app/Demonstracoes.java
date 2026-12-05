@@ -8,6 +8,7 @@ import br.edu.ifto.montagem.fabrica.FabricaComponentes;
 import br.edu.ifto.montagem.fabrica.FabricaEscritorio;
 import br.edu.ifto.montagem.fabrica.FabricaGamer;
 import br.edu.ifto.montagem.fabrica.FabricaServidor;
+import br.edu.ifto.montagem.fabrica.workstation.FabricaWorkstation;
 import br.edu.ifto.montagem.flyweight.ComponenteFlyweightFactory;
 import br.edu.ifto.montagem.iterator.ComponenteIterator;
 import br.edu.ifto.montagem.modelo.ComponenteInstalado;
@@ -196,6 +197,30 @@ public class Demonstracoes {
         }
         Console.info("Custo total (calculado internamente com o iterador): "
                 + Computador.formatarMoeda(servidor.calcularCustoTotal()));
+    }
+
+    // ------------------------------------------------------------------ 6. Workstation
+    public void workstation() {
+        Console.titulo("6. DESAFIO - nova família Workstation (sem alterar as fábricas existentes)");
+        ComponenteFlyweightFactory pool = new ComponenteFlyweightFactory();
+        MontadorComputador montador = new MontadorComputador(new FabricaWorkstation(pool));
+
+        Console.subtitulo("Configuração 1 - Workstation Engenharia (receita padrão):");
+        Computador engenharia = montador.montarPadrao("Workstation Engenharia CAD");
+        System.out.println(engenharia.getFichaTecnica());
+
+        Console.subtitulo("Configuração 2 - Workstation Edição de Vídeo 8K (receita avançada):");
+        Computador video = montador.montarAvancado("Workstation Edição de Vídeo 8K");
+        System.out.println(video.getFichaTecnica());
+
+        Console.subtitulo("Configuração 3 - Workstation Render 3D (clone da 2 com GPU topo de linha):");
+        Computador render = video.clonar()
+                .renomear("Workstation Render 3D")
+                .substituirComponente(pool.placaDeVideo("NVIDIA", "RTX 6000 Ada Generation", 46990.00, 48, false));
+        System.out.println(render.getFichaTecnica());
+
+        Console.info("Arquivos alterados para criar esta família: apenas FabricaWorkstation (nova)");
+        Console.info("e o menu/demonstração. Gamer, Escritório, Servidor, Builder e Computador: intactos.");
     }
 
     // ------------------------------------------------------------------ 7. Antes x depois

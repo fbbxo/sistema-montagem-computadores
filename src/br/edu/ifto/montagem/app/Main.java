@@ -28,6 +28,7 @@ public class Main {
                 case "3": demo.prototype(); break;
                 case "4": demo.flyweight(); break;
                 case "5": demo.iterator(); break;
+                case "6": demo.workstation(); break;
                 case "7": demo.semPadroes(); break;
                 case "9": executarTodas(demo); break;
                 case "0":
@@ -47,6 +48,7 @@ public class Main {
         System.out.println(" 3 - Prototype: clonar configuração e alterar peças");
         System.out.println(" 4 - Flyweight: laboratório com 200 PCs compartilhando peças");
         System.out.println(" 5 - Iterator: percorrer componentes");
+        System.out.println(" 6 - Desafio: nova família Workstation");
         System.out.println(" 7 - Como seria SEM os padrões (comparação)");
         System.out.println(" 9 - Executar todas as demonstrações");
         System.out.println(" 0 - Sair");
@@ -59,6 +61,7 @@ public class Main {
         demo.prototype();
         demo.flyweight();
         demo.iterator();
+        demo.workstation();
         demo.semPadroes();
     }
 }
