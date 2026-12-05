@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Executar sistema (menu interativo)",
+      "request": "launch",
+      "mainClass": "br.edu.ifto.montagem.app.Main",
+      "console": "integratedTerminal",
+      "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8"
+    },
+    {
+      "type": "java",
+      "name": "Executar todas as demonstrações",
+      "request": "launch",
+      "mainClass": "br.edu.ifto.montagem.app.Main",
+      "args": "--todos",
+      "console": "integratedTerminal",
+      "vmArgs": "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8"
+    }
+  ]
+}
